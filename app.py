@@ -168,6 +168,21 @@ def run(model_path: str, image_path: str, output_path: str = "output_result.jpg"
     cv2.imwrite(output_path, result_image)
     print(f"Result saved to: {output_path}")
 
+def output_path(arg:argparse.Namespace) -> str:
+    '''
+    rename the output filename with {input_image_path}/{basename}_result.jpg if the output filename is not specified
+    the output path is the same with the input image path, but with the suffix "_result.jpg"
+    
+    '''
+    if arg.output == "output_result.jpg":
+        import os
+        dirname = os.path.dirname(arg.image)
+        basename = os.path.basename(arg.image).split('.')[0]
+        arg.output = os.path.join(dirname, f"{basename}_result.jpg")
+
+
+    return arg.output
+
 
 def parse_args():
     parser = argparse.ArgumentParser(description="YOLOv8-face ONNX inference")
@@ -187,7 +202,7 @@ if __name__ == "__main__":
     run(
         model_path=args.model,
         image_path=args.image,
-        output_path=args.output,
+        output_path=output_path(args),
         conf_thresh=args.conf_thresh,
         iou_thresh=args.iou_thresh,
     )

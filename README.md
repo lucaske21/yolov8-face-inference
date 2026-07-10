@@ -19,6 +19,7 @@ The 20 values per anchor are: `[cx, cy, w, h, conf, kp0_x, kp0_y, kp0_v, …, kp
 ## Installation
 
 ```bash
+uv venv --python 3.10
 pip install -r requirements.txt
 ```
 
